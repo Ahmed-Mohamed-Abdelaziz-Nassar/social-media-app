@@ -1,0 +1,219 @@
+<section class="flex items-center justify-content-center min-h-screen">
+    <div class="container bg-white rounded-lg shadow-lg border border-gray-300 p-4 max-w-3xl">
+        <h1 class="text-3xl">Create a new account</h1>
+        <p class="text-gray-500">it's quick and easy.</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="submitForm()" class="grid gap-y-4">
+            <div class="relative">
+                <input [class]="{
+                    'border-green-700':registerForm.get('name')?.valid ,'border-red-700':registerForm.get('name')?.invalid&& registerForm.get('name')?.touched,
+                }" formControlName="name" type="text" id="fullName"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="fulName"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Full Name
+                </label>
+            </div>
+
+
+            @if (registerForm.get('name')?.invalid && registerForm.get('name')?.touched) {
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                        @if (registerForm.get('name')?.hasError('required')) {
+                        <li>Full Name is required.</li>}
+                        @else if (registerForm.get('name')?.hasError('minlength')) {<li>Name must be at least 3
+                            characters
+                        </li>}
+
+                    </ul>
+                </div>
+            </div>
+            }
+
+
+            <div class="relative">
+                <input formControlName="username" type="text" id="userName"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="userName"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    User Name (oprional)
+                </label>
+            </div>
+
+
+
+
+            <div class="relative">
+                <input formControlName="email" type="email" id="email"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="email"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Email Address
+                </label>
+            </div>
+            @if(registerForm.get('email')?.invalid && registerForm.get('email')?.touched){
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+
+                        @if(registerForm.get('email')?.hasError('required')) {
+                        <li>Email is required.</li>
+                        }
+                        @else if(registerForm.get('email')?.hasError('email')) {
+                        <li>Please enter a valid email address.</li>
+
+                        }
+
+                    </ul>
+                </div>
+            </div>
+
+            }
+
+
+            <div class="relative">
+                <select formControlName="gender" id="gender"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" ">
+                    <option value="" selected disabled hidden>Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <label for="gender"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Select Gender
+                </label>
+            </div>
+            @if(registerForm.get('gender')?.invalid && registerForm.get('gender')?.touched){
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                        <li>Please select your gender.</li>
+                    </ul>
+                </div>
+            </div>
+            }
+
+
+
+            <div class="relative">
+                <input formControlName="dateOfBirth" type="date" id="date"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="date"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Select Date
+                </label>
+            </div>
+
+            @if(registerForm.get('dateOfBirth')?.invalid && registerForm.get('dateOfBirth')?.touched){
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                        <li>Date of birth is required.</li>
+                    </ul>
+                </div>
+            </div>
+            }
+
+
+
+
+            <div class="relative">
+                <input #pass formControlName="password" type="password" id="password"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="password"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Password
+                </label>
+
+
+                <span (click)="showPassword(pass)" class=" absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer"><i
+                        [class]="pass.type==='password'?' fa-eye-slash':' fa-eye'" class="fas"></i></span>
+            </div>
+
+            @if(registerForm.get('password')?.invalid && registerForm.get('password')?.touched){
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                        @if(registerForm.get('password')?.hasError('required')) {
+                        <li>Password is required.</li>
+                        }
+                        @else if(registerForm.get('password')?.hasError('pattern')) {
+                        <li>Must contain at least 8 chars, 1 uppercase, 1 lowercase, 1 number, and 1 special</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            }
+
+
+            <div class="relative">
+                <input formControlName="rePassword" type="password" id="rePassword"
+                    class="block px-2.5 pb-2.5 pt-4 w-full text-sm text-heading bg-transparent rounded-base border-1 border-default-medium appearance-none focus:outline-none focus:ring-0 focus:border-brand peer"
+                    placeholder=" " />
+                <label for="rePassword"
+                    class="absolute text-sm text-body duration-300 transform -translate-y-4 scale-75 top-2 z-10 origin-[0] bg-neutral-primary px-2 peer-focus:px-2 peer-focus:text-fg-brand peer-placeholder-shown:scale-100 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:top-1/2 peer-focus:top-2 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto start-1">
+                    Confirm Password
+                </label>
+            </div>
+            @if(registerForm.get('rePassword')?.invalid && registerForm.get('rePassword')?.touched){
+            <div class="flex p-4 mb-4 text-sm text-fg-danger-strong rounded-base bg-danger-soft border border-danger-subtle"
+                role="alert">
+                <span class="sr-only">Danger</span>
+                <div>
+                    <ul class="mt-2 list-disc list-outside space-y-1 ps-2.5">
+                        @if(registerForm.get('rePassword')?.hasError('required')) {
+                        <li>Please confirm your password.</li>
+                        }
+                        @else if(registerForm.get('rePassword')?.hasError('mismatch')) {
+                        <li>Passwords do not match</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+            }
+
+            <!-- [disabled]=" loading" -->
+
+            <button type="submit"
+                class="disabled:bg-gray-500 disabled:cursor-not-allowed bg-mainColor py-1.5 rounded text-white cursor-pointer">
+                Create New Account
+                @if (loading) {
+                <i class="fas fa-spinner fa-spin"></i>
+                }
+            </button>
+
+            @if (msgError) {
+            <p class="text-red-800 p-2 bg-red-300 w-1/2 mx-auto text-center">
+                {{msgError}}
+            </p>
+            } @else if (msgSuccess) {
+            <p class="text-green-800 p-2 bg-green-300 w-1/2 mx-auto text-center">
+                {{msgSuccess}}
+            </p>
+            }
+
+
+
+            <button type="button" routerLink="/login"
+                class=" border cursor-pointer mt-2 border-blue-600 text-blue-600 rounded-full py-2">I Already Have An
+                Account, Log in</button>
+        </form>
+    </div>
+</section>
